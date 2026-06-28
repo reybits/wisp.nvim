@@ -4,17 +4,7 @@ local function check_neovim()
     if vim.fn.has("nvim-0.10") == 1 then
         vim.health.ok("Neovim >= 0.10")
     else
-        vim.health.error(
-            "Neovim 0.10+ required (decoration provider with ephemeral extmarks and right_align virt_text)"
-        )
-    end
-end
-
-local function check_apis()
-    if type(vim.api.nvim_set_decoration_provider) == "function" then
-        vim.health.ok("vim.api.nvim_set_decoration_provider available")
-    else
-        vim.health.error("vim.api.nvim_set_decoration_provider missing")
+        vim.health.error("Neovim 0.10+ required (vim.health.start, right_align virt_text, vim.api.nvim_get_hl)")
     end
 end
 
@@ -49,7 +39,6 @@ end
 function M.check()
     vim.health.start("wisp.nvim")
     check_neovim()
-    check_apis()
     check_highlights()
     check_config()
 end

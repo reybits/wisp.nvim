@@ -1,6 +1,6 @@
 # wisp.nvim
 
-Buffer name as ghost text in the top-right corner of every window. No floating windows, no autocmd chains, no buffer-scoped extmark conflicts.
+Buffer name as ghost text in the top-right corner of every window. Persistent extmark refreshed via autocommands, so it survives terminal scroll optimisations without any forced redraws.
 
 ## Why
 
@@ -95,13 +95,14 @@ vim.api.nvim_set_hl(0, "WispInactive", { fg = "#404040" })
 
 ### Custom formatter
 
-If you want a different rendering (icons, full absolute paths, project-relative prefixes), supply `format`:
+If you want a different rendering (basename only, icons, project-relative prefixes), supply `format`:
 
 ```lua
 require("wisp").setup({
     format = function(parts, is_abs, limit)
+        -- Just the basename, with a leading "/" for absolute paths.
         local name = parts[#parts]
-        return (is_abs and "" or "") .. name
+        return is_abs and ("/" .. name) or name
     end,
 })
 ```
@@ -133,7 +134,7 @@ require("wisp").toggle(false)   -- explicit state
 :checkhealth wisp
 ```
 
-Verifies Neovim version, decoration provider availability, the configured highlight groups, and the basic config sanity (positive `max_width`, with note whether it is interpreted as a fraction or as absolute columns).
+Verifies Neovim version, the configured highlight groups, the enabled state, and the basic config sanity (positive `max_width`, with note whether it is interpreted as a fraction or as absolute columns).
 
 ## How it works
 
